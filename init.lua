@@ -155,15 +155,12 @@ do
 end
 
 vim.api.nvim_create_user_command('PackRemoveNonActive', function()
-  local non_active_packages = vim
-    .iter(vim.pack.get())
-    :filter(function(x)
-      return not x.active
-    end)
-    :map(function(x)
-      return x.spec.name
-    end)
-    :totable()
+  local non_active_packages = {} ---@type string[]
+  for _, plugin in ipairs(vim.pack.get()) do
+    if not plugin.active then
+      table.insert(non_active_packages, plugin.spec.name)
+    end
+  end
   vim.pack.del(non_active_packages)
   print('Removed ' .. #non_active_packages .. ' packages')
 end, { desc = 'Remove non active vim.pack packages' })
