@@ -2,28 +2,37 @@
 ;----------
 
 (function_declaration
-  body: (function_body) @function.inside) @function.around
+  body: (function_body) @function.inner) @function.outer
 
-; Matches
-;--------
+(function_call_expression
+  params: (function_params) @call.inner) @call.outer
+
+(function_argument
+  arg: (identifier) @parameter.inner)
+
+(function_params
+  param: (_) @parameter.inner)
+
+; Blocks
+;-------
+
+(service_declaration) @block.outer
+
+(match_declaration) @block.outer
 
 (match_declaration
-  body: (_) @block.inside) @block.around
+  [
+    (function_declaration)
+    (match_declaration)
+    (allow_declaration)
+  ]+ @block.inner)
 
-; Lists
-;------
-
-(list
-  (_) @element.around)
-
-; Maps
-;-----
-
-(entry
-  (_) @entry.inside) @entry.around
+(allow_declaration
+  expression: (_) @conditional.inner) @conditional.outer
 
 ; Comments
 ;---------
 
-(comment) @comment.inside
-(comment)+ @comment.around
+(comment) @comment.inner
+
+(comment)+ @comment.outer
