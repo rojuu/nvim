@@ -89,7 +89,7 @@ end, { desc = 'Yank full path of current file to system clipboard' })
 
 vim.api.nvim_create_autocmd('TextYankPost', {
   desc = 'Highlight when yanking (copying) text',
-  group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
+  group = vim.api.nvim_create_augroup('roju-highlight-yank', { clear = true }),
   callback = function()
     vim.hl.hl_op()
   end,
@@ -596,7 +596,7 @@ end
 ---
 do
   vim.api.nvim_create_autocmd('LspAttach', {
-    group = vim.api.nvim_create_augroup('kickstart-lsp-attach', { clear = true }),
+    group = vim.api.nvim_create_augroup('roju-lsp-attach', { clear = true }),
     callback = function(event)
       local map = function(keys, func, desc, mode)
         mode = mode or 'n'
@@ -608,7 +608,7 @@ do
 
       local client = vim.lsp.get_client_by_id(event.data.client_id)
       if client and client:supports_method('textDocument/documentHighlight', event.buf) then
-        local highlight_augroup = vim.api.nvim_create_augroup('kickstart-lsp-highlight', { clear = false })
+        local highlight_augroup = vim.api.nvim_create_augroup('roju-lsp-highlight', { clear = false })
         vim.api.nvim_create_autocmd({ 'CursorHold', 'CursorHoldI' }, {
           buf = event.buf,
           group = highlight_augroup,
@@ -622,10 +622,10 @@ do
         })
 
         vim.api.nvim_create_autocmd('LspDetach', {
-          group = vim.api.nvim_create_augroup('kickstart-lsp-detach', { clear = true }),
+          group = vim.api.nvim_create_augroup('roju-lsp-detach', { clear = true }),
           callback = function(event2)
             vim.lsp.buf.clear_references()
-            vim.api.nvim_clear_autocmds { group = 'kickstart-lsp-highlight', buf = event2.buf }
+            vim.api.nvim_clear_autocmds { group = 'roju-lsp-highlight', buf = event2.buf }
           end,
         })
       end
